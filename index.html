@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SOTC Fall Interest List — Allen Temple</title>
+<style>
+  /* Committed single-theme kiosk: gym-floor light, scoreboard type. */
+  :root {
+    --floor: #FFFDF6;      /* maple court light */
+    --panel: #FFFFFF;
+    --ink: #17223B;        /* navy scoreboard ink */
+    --ink-soft: #55617C;
+    --line: #E4DFD2;
+    --orange: #E9590C;     /* game-ball orange */
+    --orange-deep: #B84206;
+    --teal: #0E7C7B;       /* circuit teal — STEM secondary */
+    --good: #1F7A33;
+    --good-soft: #E7F4EA;
+    --warn-soft: #FBEFDC;
+    --warn-ink: #8A5B12;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--floor);
+    color: var(--ink);
+    font: 17px/1.45 "Avenir Next", "Helvetica Neue", system-ui, sans-serif;
+  }
+  .wrap { max-width: 40rem; margin: 0 auto; padding: 1.2rem 1.4rem 3rem; }
+
+  /* header */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .4rem 0 1rem; }
+  .brand { display: flex; align-items: center; gap: .6rem; cursor: default; user-select: none; -webkit-user-select: none; }
+  .ball {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, #F97B33, var(--orange) 60%, var(--orange-deep));
+    position: relative; flex: none;
+  }
+  .ball::before, .ball::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    border: 2px solid rgba(23,34,59,.55);
+  }
+  .ball::before { clip-path: inset(0 0 0 49%); border-radius: 50%; transform: scaleX(.55); left: -22%; }
+  .ball::after { clip-path: inset(49% 0 0 0); transform: scaleY(.55); top: -22%; }
+  .brand b {
+    font-family: "Avenir Next Condensed", "Arial Narrow", "Avenir Next", sans-serif;
+    font-weight: 800; font-size: 1.05rem; letter-spacing: .04em; text-transform: uppercase;
+    line-height: 1.1; display: block;
+  }
+  .brand small { color: var(--ink-soft); font-size: .78rem; letter-spacing: .06em; }
+  .pill {
+    font-size: .74rem; font-weight: 700; letter-spacing: .05em;
+    padding: .35rem .7rem; border-radius: 999px; white-space: nowrap;
+    background: var(--good-soft); color: var(--good); border: 1px solid #BFE0C6;
+  }
+  .pill.off { background: var(--warn-soft); color: var(--warn-ink); border-color: #E8D4AC; }
+
+  /* hero */
+  .hero { border-top: 4px solid var(--orange); padding-top: 1.1rem; margin-bottom: 1.4rem; }
+  .eyebrow { color: var(--teal); font-weight: 700; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+  h1 {
+    font-family: "Avenir Next Condensed", "Arial Narrow", "Avenir Next", sans-serif;
+    font-weight: 800; text-transform: uppercase; letter-spacing: .015em;
+    font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.02; margin: .25rem 0 .5rem;
+    text-wrap: balance;
+  }
+  h1 em { font-style: normal; color: var(--orange); }
+  .hero p { margin: 0; color: var(--ink-soft); font-size: 1.02rem; max-width: 34rem; }
+  .hero p b { color: var(--ink); }
+
+  /* form */
+  form { display: grid; gap: 1.05rem; }
+  label { display: grid; gap: .35rem; font-weight: 700; font-size: .92rem; }
+  label span.opt { color: var(--ink-soft); font-weight: 500; font-size: .8rem; }
+  input[type=text], input[type=tel], input[type=email] {
+    width: 100%; font: inherit; font-size: 1.15rem; color: var(--ink);
+    background: var(--panel); border: 2px solid var(--line); border-radius: 14px;
+    padding: .95rem 1rem; min-height: 58px;
+  }
+  input:focus { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+  input::placeholder { color: #9AA3B5; }
+  .chips { display: flex; flex-wrap: wrap; gap: .55rem; }
+  .chip {
+    font: inherit; font-weight: 700; font-size: 1.02rem; color: var(--ink);
+    background: var(--panel); border: 2px solid var(--line); border-radius: 999px;
+    padding: .7rem 1.15rem; min-height: 52px; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #FFFDF6; }
+  .chip:focus-visible, .btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 480px) { .duo { grid-template-columns: 1fr; } }
+  .contact-note { font-size: .82rem; color: var(--ink-soft); font-weight: 500; margin-top: -.5rem; }
+  .pollcard {
+    display: grid; gap: 1.05rem; background: var(--panel);
+    border: 2px solid var(--line); border-left: 6px solid var(--teal);
+    border-radius: 16px; padding: 1.1rem 1.2rem;
+  }
+  .pollhead { margin: 0; font-weight: 800; font-size: 1rem; color: var(--teal); }
+  .pollhead .opt { color: var(--ink-soft); font-weight: 500; font-size: .82rem; }
+  .err { color: #B3261E; font-weight: 700; font-size: .95rem; min-height: 1.3rem; margin: 0; }
+
+  .btn {
+    font-family: "Avenir Next Condensed", "Arial Narrow", "Avenir Next", sans-serif;
+    font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+    font-size: 1.5rem; color: #FFFDF6; background: var(--orange);
+    border: none; border-radius: 18px; min-height: 76px; padding: 1rem 1.4rem;
+    cursor: pointer; box-shadow: 0 4px 0 var(--orange-deep);
+  }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--orange-deep); }
+  .privacy { font-size: .78rem; color: var(--ink-soft); text-align: center; margin: .2rem 0 0; }
+
+  /* success overlay */
+  .overlay {
+    position: fixed; inset: 0; display: none; place-items: center; text-align: center;
+    background: var(--ink); color: #FFFDF6; padding: 2rem; z-index: 50;
+  }
+  .overlay.show { display: grid; }
+  .overlay .big { font-size: 4.4rem; line-height: 1; }
+  .overlay h2 {
+    font-family: "Avenir Next Condensed", "Arial Narrow", "Avenir Next", sans-serif;
+    font-weight: 800; text-transform: uppercase; font-size: clamp(2rem, 7vw, 3.2rem); margin: .4rem 0;
+  }
+  .overlay p { color: #C8CFDE; font-size: 1.15rem; margin: .2rem 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .overlay.show .big { animation: pop .5s cubic-bezier(.2,1.6,.4,1); }
+    @keyframes pop { from { transform: scale(.3); } to { transform: scale(1); } }
+  }
+
+  /* banner for sync problems */
+  .banner {
+    display: none; margin: 0 0 1rem; padding: .8rem 1rem; border-radius: 12px;
+    background: var(--warn-soft); color: var(--warn-ink); border: 1px solid #E8D4AC;
+    font-size: .9rem; font-weight: 600;
+  }
+  .banner.show { display: block; }
+
+  /* admin */
+  .admin { display: none; }
+  body.admin-mode .kiosk { display: none; }
+  body.admin-mode .admin { display: block; }
+  .admin h2 { font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; font-size: 1.6rem; margin: .5rem 0; }
+  .stat { font-size: 3rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .admin .row { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1rem 0; }
+  .btn2 {
+    font: inherit; font-weight: 700; font-size: 1rem; color: var(--ink);
+    background: var(--panel); border: 2px solid var(--ink); border-radius: 12px;
+    padding: .7rem 1.1rem; min-height: 52px; cursor: pointer;
+  }
+  .btn2.primary { background: var(--ink); color: #FFFDF6; }
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+  th, td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-soft); }
+  td.ok { color: var(--good); font-weight: 700; }
+  td.pend { color: var(--warn-ink); font-weight: 700; }
+  textarea.csv { width: 100%; height: 10rem; font: 12px/1.4 ui-monospace, Menlo, monospace; margin-top: .8rem; border-radius: 10px; border: 1px solid var(--line); padding: .6rem; }
+</style>
+</head>
+<body>
+
+<div class="wrap kiosk">
+  <div class="top">
+    <div class="brand" id="brand" title="">
+      <div class="ball" aria-hidden="true"></div>
+      <div><b>Science on the Court</b><small>at Allen Temple · Health Fair</small></div>
+    </div>
+    <div class="pill" id="pill">☁ cloud sync on</div>
+  </div>
+
+  <div class="banner" id="banner"></div>
+
+  <div class="hero">
+    <div class="eyebrow">Fall 2026 · Basketball + Robotics Afterschool</div>
+    <h1>Get first dibs on <em>fall sign-ups</em></h1>
+    <p>We piloted right here at Allen Temple this spring — and we're back this fall.
+       Join the interest list and <b>you're entered in today's candy drawing</b>. Takes 20 seconds.</p>
+  </div>
+
+  <form id="form" novalidate>
+    <label>Parent / guardian name
+      <input type="text" id="parent" autocomplete="off" autocapitalize="words" required>
+    </label>
+    <label>Child's name
+      <input type="text" id="child" autocomplete="off" autocapitalize="words" required>
+    </label>
+    <label>Child's age
+      <div class="chips" id="ages" role="group" aria-label="Child's age">
+        <button type="button" class="chip" aria-pressed="false">5–6</button>
+        <button type="button" class="chip" aria-pressed="false">7–8</button>
+        <button type="button" class="chip" aria-pressed="false">9–10</button>
+        <button type="button" class="chip" aria-pressed="false">11–12</button>
+        <button type="button" class="chip" aria-pressed="false">13+</button>
+      </div>
+    </label>
+    <label>School <span class="opt">(optional)</span>
+      <input type="text" id="school" autocomplete="off" autocapitalize="words">
+    </label>
+    <div class="duo">
+      <label>Phone
+        <input type="tel" id="phone" autocomplete="off" inputmode="tel">
+      </label>
+      <label>Email
+        <input type="email" id="email" autocomplete="off" inputmode="email" autocapitalize="none">
+      </label>
+    </div>
+    <p class="contact-note">Phone <b>or</b> email — whichever you check. We'll only use it for SOTC program news.</p>
+
+    <div class="pollcard">
+      <p class="pollhead">Help us pick the fall schedule <span class="opt">(sessions run ~2 hours)</span></p>
+      <label>Best start time
+        <div class="chips" id="times" role="group" aria-label="Best start time">
+          <button type="button" class="chip" aria-pressed="false">4:00</button>
+          <button type="button" class="chip" aria-pressed="false">5:00</button>
+          <button type="button" class="chip" aria-pressed="false">6:00</button>
+        </div>
+      </label>
+      <label>Which two weekdays work best?
+        <div class="chips" id="days" role="group" aria-label="Best weekdays — pick two">
+          <button type="button" class="chip" aria-pressed="false">Mon</button>
+          <button type="button" class="chip" aria-pressed="false">Tue</button>
+          <button type="button" class="chip" aria-pressed="false">Wed</button>
+          <button type="button" class="chip" aria-pressed="false">Thu</button>
+          <button type="button" class="chip" aria-pressed="false">Fri</button>
+        </div>
+      </label>
+      <label>What makes those days work? <span class="opt">(optional)</span>
+        <input type="text" id="why" autocomplete="off" placeholder="e.g., no practice those days, easier pickup">
+      </label>
+    </div>
+
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">🍬 Count me in</button>
+    <p class="privacy">Winner announced by text/email Monday. We never share your info.</p>
+  </form>
+</div>
+
+<div class="wrap admin">
+  <h2>Coach's corner</h2>
+  <div class="stat"><span id="count">0</span> <span style="font-size:1.1rem; font-weight:600; color:var(--ink-soft)">families signed up</span></div>
+  <div class="row">
+    <button class="btn2 primary" id="backBtn">← Back to sign-up screen</button>
+    <button class="btn2" id="retryBtn">Retry cloud sync (<span id="pendCount">0</span> pending)</button>
+    <button class="btn2" id="csvBtn">Download CSV</button>
+    <button class="btn2" id="showBtn">Show CSV to copy</button>
+    <button class="btn2" id="clearBtn">Clear list (start fresh)</button>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>#</th><th>Parent</th><th>Child</th><th>Age</th><th>School</th><th>Phone</th><th>Email</th><th>Start</th><th>Days</th><th>Why</th><th>Time</th><th>Cloud</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <textarea class="csv" id="csvBox" hidden readonly></textarea>
+</div>
+
+<div class="overlay" id="overlay" role="status">
+  <div>
+    <div class="big">🎟️</div>
+    <h2>You're in the drawing!</h2>
+    <p id="okName"></p>
+    <p>We'll text or email you when fall registration opens.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  /* Supabase write-only drop box: the anon key below is a publishable key.
+     RLS allows INSERT only — nobody can read the list with it. */
+  var SB_URL = "https://flmtmihxpkcxvrasyyxt.supabase.co";
+  var SB_KEY = "sb_publishable_XYSthGYjuwXTMTv6RPgzmw__pgLuWd-";
+  var ENDPOINT = SB_URL + "/rest/v1/health_fair_signups";
+  var LS_KEY = "sotc-signups-2026-08-08";
+  var entries = [];
+  var ageVal = "";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var pill = $("pill"), banner = $("banner");
+
+  function lsSave() { try { localStorage.setItem(LS_KEY, JSON.stringify(entries)); } catch (e) {} }
+  function lsLoad() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (raw) entries = JSON.parse(raw) || [];
+    } catch (e) { entries = []; }
+  }
+
+  function setPill(ok, text) {
+    pill.textContent = text;
+    pill.className = "pill" + (ok ? "" : " off");
+  }
+
+  function syncStatus() {
+    var pend = entries.filter(function (e) { return e.saved !== "yes"; }).length;
+    if (!navigator.onLine) {
+      setPill(false, "offline — saving on iPad, will sync");
+    } else if (pend > 0) {
+      setPill(false, pend + " waiting to sync");
+    } else {
+      setPill(true, "☁ cloud sync on");
+    }
+  }
+
+  function saveToCloud(e, isRetry) {
+    e.saved = "saving"; refresh();
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: {
+        "apikey": SB_KEY,
+        "Authorization": "Bearer " + SB_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify({
+        client_id: e.id,
+        parent_name: e.parent,
+        child_name: e.child,
+        child_age: e.age,
+        school: e.school,
+        phone: e.phone,
+        email: e.email,
+        start_time: e.startTime,
+        preferred_days: e.days,
+        why_days: e.why,
+        submitted_local: e.time
+      })
+    }).then(function (res) {
+      if (res.ok || res.status === 409) {       /* 409 = duplicate client_id: already saved */
+        e.saved = "yes";
+      } else {
+        e.saved = "pending";
+      }
+      refresh();
+    }).catch(function () {
+      e.saved = "pending"; refresh();
+      if (!isRetry && navigator.onLine) {
+        setTimeout(function () { if (e.saved === "pending") saveToCloud(e, true); }, 2500 + Math.random() * 2000);
+      }
+    });
+  }
+
+  function flushPending() {
+    entries.forEach(function (e) { if (e.saved === "pending") saveToCloud(e, true); });
+  }
+  window.addEventListener("online", function () { flushPending(); syncStatus(); });
+  window.addEventListener("offline", syncStatus);
+
+  /* ---------- form ---------- */
+  var ages = $("ages"), times = $("times"), days = $("days");
+  var timeVal = "", dayVals = [];
+  Array.prototype.forEach.call(ages.children, function (btn) {
+    btn.addEventListener("click", function () {
+      Array.prototype.forEach.call(ages.children, function (b) { b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      ageVal = btn.textContent;
+    });
+  });
+  Array.prototype.forEach.call(times.children, function (btn) {
+    btn.addEventListener("click", function () {
+      Array.prototype.forEach.call(times.children, function (b) { b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      timeVal = btn.textContent + " PM";
+    });
+  });
+  Array.prototype.forEach.call(days.children, function (btn) {
+    btn.addEventListener("click", function () {
+      var day = btn.textContent;
+      var i = dayVals.indexOf(day);
+      if (i >= 0) {
+        dayVals.splice(i, 1);                      /* tap again to unpick */
+      } else {
+        if (dayVals.length >= 2) {
+          var dropped = dayVals.shift();            /* third pick replaces the oldest */
+          Array.prototype.forEach.call(days.children, function (b) {
+            if (b.textContent === dropped) b.setAttribute("aria-pressed", "false");
+          });
+        }
+        dayVals.push(day);
+      }
+      btn.setAttribute("aria-pressed", dayVals.indexOf(day) >= 0 ? "true" : "false");
+    });
+  });
+
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var parent = $("parent").value.trim(),
+        child = $("child").value.trim(),
+        school = $("school").value.trim(),
+        phone = $("phone").value.trim(),
+        email = $("email").value.trim();
+    var err = $("err");
+    if (!parent) { err.textContent = "Please add a parent or guardian name."; $("parent").focus(); return; }
+    if (!child) { err.textContent = "Please add your child's name."; $("child").focus(); return; }
+    if (!phone && !email) { err.textContent = "Add a phone number or an email so we can reach you."; $("phone").focus(); return; }
+    err.textContent = "";
+
+    var now = new Date();
+    var entry = {
+      id: now.getTime().toString(36) + "-" + child.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 12),
+      parent: parent, child: child, age: ageVal, school: school, phone: phone, email: email,
+      startTime: timeVal, days: dayVals.join(" + "), why: $("why").value.trim(),
+      time: now.toLocaleString(), saved: "pending"
+    };
+    entries.push(entry);
+    lsSave(); refresh();
+    saveToCloud(entry);
+    flushPending();
+
+    $("okName").textContent = "Good luck, " + child + "!";
+    $("overlay").classList.add("show");
+    setTimeout(function () {
+      $("overlay").classList.remove("show");
+      $("form").reset();
+      ageVal = ""; timeVal = ""; dayVals = [];
+      [ages, times, days].forEach(function (group) {
+        Array.prototype.forEach.call(group.children, function (b) { b.setAttribute("aria-pressed", "false"); });
+      });
+      window.scrollTo(0, 0);
+    }, 4500);
+  });
+
+  /* ---------- admin (tap the basketball 5× within 3 s) ---------- */
+  var taps = 0, tapTimer = null;
+  $("brand").addEventListener("click", function () {
+    taps++;
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(function () { taps = 0; }, 3000);
+    if (taps >= 5) { taps = 0; document.body.classList.add("admin-mode"); refresh(); }
+  });
+  $("backBtn").addEventListener("click", function () {
+    document.body.classList.remove("admin-mode");
+    $("csvBox").hidden = true;
+  });
+  $("retryBtn").addEventListener("click", flushPending);
+
+  function csv() {
+    var esc = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+    var lines = [["parent", "child", "age", "school", "phone", "email", "start_time", "days", "why", "submitted", "cloud_sync"].join(",")];
+    entries.forEach(function (e) {
+      lines.push([e.parent, e.child, e.age, e.school, e.phone, e.email, e.startTime, e.days, e.why, e.time, e.saved].map(esc).join(","));
+    });
+    return lines.join("\n");
+  }
+  $("csvBtn").addEventListener("click", function () {
+    var blob = new Blob([csv()], { type: "text/csv" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "sotc-healthfair-signups.csv";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  });
+  $("showBtn").addEventListener("click", function () {
+    $("csvBox").value = csv(); $("csvBox").hidden = false;
+  });
+  var clearArmed = false, clearArmTimer = null;
+  $("clearBtn").addEventListener("click", function () {
+    if (!clearArmed) {
+      clearArmed = true;
+      $("clearBtn").textContent = "Tap again to erase " + entries.length + " entries from this iPad";
+      clearTimeout(clearArmTimer);
+      clearArmTimer = setTimeout(function () {
+        clearArmed = false;
+        $("clearBtn").textContent = "Clear list (start fresh)";
+      }, 4000);
+      return;
+    }
+    clearArmed = false;
+    entries = [];
+    lsSave(); refresh();
+    $("clearBtn").textContent = "Clear list (start fresh)";
+    $("csvBox").hidden = true;
+    /* Rows already synced to the cloud are NOT deleted — this only clears the iPad's copy. */
+  });
+
+  function refresh() {
+    lsSave();
+    $("count").textContent = entries.length;
+    var pend = entries.filter(function (e) { return e.saved !== "yes"; }).length;
+    $("pendCount").textContent = pend;
+    var tbody = $("rows");
+    tbody.textContent = "";
+    entries.forEach(function (e, i) {
+      var tr = document.createElement("tr");
+      [i + 1, e.parent, e.child, e.age, e.school, e.phone, e.email, e.startTime, e.days, e.why, e.time].forEach(function (v) {
+        var td = document.createElement("td");
+        td.textContent = v;
+        tr.appendChild(td);
+      });
+      var st = document.createElement("td");
+      st.textContent = e.saved === "yes" ? "✓ synced" : e.saved;
+      st.className = e.saved === "yes" ? "ok" : "pend";
+      tr.appendChild(st);
+      tbody.appendChild(tr);
+    });
+    syncStatus();
+  }
+
+  lsLoad();
+  refresh();
+  flushPending();
+})();
+</script>
+</body>
+</html>
